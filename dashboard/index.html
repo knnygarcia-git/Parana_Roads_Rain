@@ -29,6 +29,8 @@
 .rr-chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .rr-chip:focus-visible,.rr-btn:focus-visible,.rr input:focus-visible,.rr select:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
 .rr-sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.rr-sub{font-size:15px;color:var(--mute);margin:0 0 16px;text-align:left!important}
+.rr-sub b{color:var(--ink)}
 .rr-two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:start}
 .rr-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);position:relative}
 .rr-chart{width:100%;display:block}
@@ -67,7 +69,9 @@
 .rr-btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)!important;min-height:44px}
 .rr-btn.li{background:#0a66c2;border-color:#0a66c2;color:#fff!important}
 .rr-live{border-left:3px solid var(--amber);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;font-size:13.5px;margin-top:14px}
-@media(max-width:860px){.rr-hero,.rr-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.rr-hero,.rr-sub{font-size:15px;color:var(--mute);margin:0 0 16px;text-align:left!important}
+.rr-sub b{color:var(--ink)}
+.rr-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.rr p{text-align:left}}
 </style>
 
@@ -102,12 +106,9 @@
     </div>
   </header>
 
-  <section class="rr-sec rr-two" id="risk">
-    <div>
-      <h2>The risk is flat, then it climbs fast</h2>
-      <p>Each bar is the share of days, at one station, on which a state road within 80 km closed because of rain. Below 50 mm in three days the chance stays near zero. From there it rises with every band, and at 150 mm or more about one station-day in <b data-draw="k-oneIn" data-source="one_in" data-field="one_in" data-row="0">—</b> ends with a road closed.</p>
-      <p>The 72-hour total matters more than the wettest single day because closures here are mostly slow failures: soaked embankments that give way, culverts that overflow, rivers that rise for days. A short downpour on dry ground rarely does it.</p>
-    </div>
+  <section class="rr-sec rr-one" id="risk">
+    <h2>Below 50 mm the risk is near zero, then it climbs fast</h2>
+    <p class="rr-sub">At 150 mm or more in 72 h, 1 station-day in <b data-draw="k-oneIn" data-source="one_in" data-field="one_in" data-row="0">—</b> ends with a road closed within 80 km.</p>
     <div class="rr-card" id="risk-card" data-embeddable>
       <h3>Chance of a road closure near the station, by rain in the previous 72 h</h3>
       <svg class="rr-chart" data-draw="bins" data-source="risk_bins" role="img" aria-label="Bar chart: probability of a closure rises from about 0.04 percent below 10 mm to about 8 percent at 150 mm or more"></svg>
@@ -115,12 +116,9 @@
     </div>
   </section>
 
-  <section class="rr-sec rr-two" id="strip">
-    <div>
-      <h2>Closure days sit far to the right of normal</h2>
-      <p>Every dot is one closure with a station close enough to measure it. The grey lines mark an ordinary day and the wettest 10% of days across all stations. Most closures land past that line, which is why a simple rain threshold already works as an early warning.</p>
-      <p>The few dots on the left are worth reading in the table below: river floods that arrive days after the rain fell upstream, and slopes that had been moving for weeks before a bulletin reported them.</p>
-    </div>
+  <section class="rr-sec rr-one" id="strip">
+    <h2>Closure days sit far to the right of normal</h2>
+    <p class="rr-sub">Each dot is one closure. Dots on the left are mostly river floods and slow slope failures.</p>
     <div class="rr-card" id="strip-card" data-embeddable>
       <h3>Rain in the 72 h before each closure (log scale)</h3>
       <svg class="rr-chart" data-draw="strip" data-source="events baseline" role="img" aria-label="Dot plot of 72-hour rain before each closure, compared with a typical day and the 90th percentile day"></svg>
@@ -130,7 +128,7 @@
   <section class="rr-sec rr-two" id="alert">
     <div>
       <h2>Pick an alert level and see the trade-off</h2>
-      <p>A road agency could send crews, or warn drivers, whenever a station passes a 72-hour total. Lower the bar and you catch more closures but raise the alarm more often. Move the slider to see both sides.</p>
+      <p class="rr-sub">Lower threshold: more closures caught, more false alarms.</p>
       <div class="rr-slider">
         <label for="rr-th" class="rr-big">Alert when 72 h rain reaches</label>
         <input type="range" id="rr-th" min="0" max="200" step="5" value="50" aria-describedby="rr-th-out">
@@ -143,12 +141,9 @@
     </div>
   </section>
 
-  <section class="rr-sec rr-two" id="models">
-    <div>
-      <h2>The simplest model won</h2>
-      <p>I tested each model by leaving one year out, training on the rest and scoring the year it never saw. With only <b data-draw="k-pos" data-source="baseline" data-field="closure_days" data-row="0">—</b> closure days among <b data-draw="k-sd" data-source="baseline" data-field="station_days" data-row="0">—</b> station-days, gradient boosting learned the noise of the training years and scored worse on the new one. A logistic regression on the 72-hour total alone held up best.</p>
-      <p>Adding the 24-hour peak, the 7-day total or the season did not help. With this little positive data, fewer parameters is the honest choice, and it gives a curve anyone can read.</p>
-    </div>
+  <section class="rr-sec rr-one" id="models">
+    <h2>The simplest model won</h2>
+    <p class="rr-sub"><b data-draw="k-pos" data-source="baseline" data-field="closure_days" data-row="0">—</b> closure days in <b data-draw="k-sd" data-source="baseline" data-field="station_days" data-row="0">—</b> station-days: too few for boosting. Logistic regression on 72 h rain alone scored best.</p>
     <div class="rr-card" id="models-card" data-embeddable>
       <h3>Area under the ROC curve, leave-one-year-out (0.5 = coin flip)</h3>
       <svg class="rr-chart" data-draw="models" data-source="models" role="img" aria-label="Grouped bars comparing logistic regression and gradient boosting across four feature sets"></svg>
@@ -171,7 +166,7 @@
 
   <section class="rr-sec" id="table">
     <h2>Every closure in the data</h2>
-    <p>Each row links to the bulletin it came from, so any number here can be checked against the original text.</p>
+    <p class="rr-sub">Each row links to its original bulletin.</p>
     <div class="rr-tools">
       <input type="search" id="rr-q" placeholder="Search a road, town or cause" aria-label="Search closures">
       <select class="dash-select" id="rr-year" aria-label="Year">
@@ -406,7 +401,7 @@ dash.draw('alert', el => {
   if (a.precision_pct) {
     p.append('About ');
     const n = document.createElement('b'); n.className = 'rr-num'; n.textContent = '1 in ' + Math.max(1, Math.round(100 / a.precision_pct));
-    p.append(n, ' alerts would be followed by a real closure nearby. Every closure missed is a road found broken without warning.');
+    p.append(n, ' alerts is followed by a real closure nearby.');
   } else p.textContent = 'No station-day reached this level in the window.';
   el.append(p);
 });
