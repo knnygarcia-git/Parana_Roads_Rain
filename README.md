@@ -4,6 +4,8 @@ How much rain does it take to close a state road in Paraná, Brazil?
 
 This project pulls rain-related road closures out of DER-PR bulletins published by the state news agency (AEN), places them on a map, joins each one with rainfall from the nearest INMET automatic weather station, and estimates the chance of a closure for a given amount of rain.
 
+**Interactive dashboard:** [claude.ai/artifact/FjoFXysCVq9vJMv2DzRPKT](https://claude.ai/artifact/FjoFXysCVq9vJMv2DzRPKT): map of closures, risk by rain band, alert simulator, model comparison and every closure linked to its bulletin.
+
 ![Dashboard overview](docs/linkedin/01_overview.png)
 
 ## Main results
