@@ -14,9 +14,10 @@
 .rr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start;padding:8px 0 28px;border-bottom:1px solid var(--line)}
 .rr-lede{font-size:16.5px;color:var(--ink)}
 .rr-lede b,.rr-num{font-weight:700;font-variant-numeric:tabular-nums}
-.rr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.rr-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
 .rr-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
 .rr-kpi .v{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;display:block}
+.rr-kpi .l b{color:var(--ink);font-weight:700}
 .rr-kpi .l{font-size:12.5px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
 .rr-kpi.hot .v{color:var(--hot)}.rr-kpi.rain .v{color:var(--rain)}
 .rr-note{font-size:12.5px;color:var(--mute);text-align:left!important}
@@ -67,7 +68,7 @@
 .rr-btn.li{background:#0a66c2;border-color:#0a66c2;color:#fff!important}
 .rr-live{border-left:3px solid var(--amber);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;font-size:13.5px;margin-top:14px}
 @media(max-width:860px){.rr-hero,.rr-two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.rr-kpis{grid-template-columns:minmax(0,1fr)}.rr p{text-align:left}}
+@media(max-width:520px){.rr p{text-align:left}}
 </style>
 
 <div class="rr">
@@ -75,13 +76,15 @@
     <div>
       <p class="rr-kicker">Paraná state roads · rain closures, 2019–2026</p>
       <h1 id="title">Three days of rain, not one storm, is what closes Paraná's state roads</h1>
-      <p class="rr-lede">I went through the road bulletins that DER-PR publishes on the state news agency and pulled out every state highway closed or narrowed by rain: <b data-draw="k-events" data-source="kpis" data-field="events" data-row="0">—</b> closures. Then I matched each one to the nearest INMET weather station. On the day a road closed, that station had logged a median of <b data-draw="k-med" data-source="kpis" data-field="median_r72" data-row="0">—</b> of rain over 72 hours. On an ordinary day it logs <b data-draw="k-typ" data-source="baseline" data-field="median_r72_all" data-row="0">—</b>.</p>
       <div class="rr-kpis" id="kpis" data-embeddable>
-        <div class="rr-kpi hot"><span class="v" data-draw="k-p150" data-source="risk_bins" data-field="p_pct" data-where="band=≥150">—</span><span class="l">of station-days with 150 mm or more in 72 h had a road closure nearby</span></div>
-        <div class="rr-kpi rain"><span class="v" data-draw="k-caught" data-source="alert" data-field="caught_pct" data-where="mm=50">—</span><span class="l">of closures came after 50 mm or more in 72 h, a level reached on 1 day in 10</span></div>
-        <div class="rr-kpi"><span class="v" data-draw="k-auc" data-source="models" data-field="auc" data-where="features=r72 only&amp;model=Logistic regression">—</span><span class="l">AUC of a one-variable logistic model, each year tested on data it never saw</span></div>
+        <div class="rr-kpi"><span class="v" data-draw="k-events" data-source="kpis" data-field="events" data-row="0">—</span><span class="l">state road closures caused by rain, taken from DER-PR bulletins</span></div>
+        <div class="rr-kpi rain"><span class="v" data-draw="k-med" data-source="kpis" data-field="median_r72" data-row="0">—</span><span class="l">median rain in the 72 h before a closure. Ordinary day: <b class="rr-num" data-draw="k-typ" data-source="baseline" data-field="median_r72_all" data-row="0">—</b></span></div>
+        <div class="rr-kpi hot"><span class="v" data-draw="k-p150" data-source="risk_bins" data-field="p_pct" data-where="band=≥150">—</span><span class="l">chance of a closure nearby when 72 h rain reaches 150 mm</span></div>
+        <div class="rr-kpi rain"><span class="v" data-draw="k-caught" data-source="alert" data-field="caught_pct" data-where="mm=50">—</span><span class="l">of closures came after 50 mm or more in 72 h</span></div>
+        <div class="rr-kpi hot"><span class="v" data-draw="k-spring" data-source="spring" data-field="pct" data-row="0">—</span><span class="l">of closures happen from October to December</span></div>
+        <div class="rr-kpi"><span class="v" data-draw="k-auc" data-source="models" data-field="auc" data-where="features=r72 only&amp;model=Logistic regression">—</span><span class="l">AUC of the 72 h rain model on years it never saw</span></div>
       </div>
-      <p class="rr-note">Analysis window for the rain model: January 2023 to November 2026, the period with consistent bulletins and station data. Closures from December 2026 are on the map but not in the model yet (INMET's yearly file ends in November).</p>
+      <p class="rr-note">Model window: Jan 2023 – Nov 2026. December 2026 closures appear on the map only.</p>
     </div>
     <div class="rr-mapbox" id="map-card" data-embeddable>
       <h3>Where rain closed state roads</h3>
