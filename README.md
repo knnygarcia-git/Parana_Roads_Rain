@@ -21,6 +21,14 @@ Model window: January 2023 to November 2026, 26 INMET stations, 23,118 station-d
 | Closures from October to December | 80% |
 | Best model, leave-one-year-out AUC | Logistic regression on 72 h rain: 0.84 (gradient boosting: 0.71) |
 
+## December 2026, from RPC
+
+INMET's 2026 file ends on 30 November, so the December storms are outside the model. To cover them, `scripts/crawl_g1.py` lists RPC's reports on g1 Paraná for 1–20 December, and `scripts/build_rpc_december.py` keeps the facts as one row per item: date, road, place, what happened, deaths and any rain reading. The facts were read by hand, without copying the articles' wording or naming people. Each row links to its report and says whether DER-PR's bulletins cover the same road.
+
+- 3 deaths on state roads damaged by rain: the PR-082 bridge collapse (9 Dec), a car that fell into a hole on the PR-468 (15 Dec, 74.4 mm since midnight per Simepar) and a landslide on the PR-482 (15 Dec).
+- 3 total closures on the federal BR-487 (PRF), which DER-PR's bulletins do not cover.
+- RPC's list of 13 December names seven state roads, five of them in the DER events. PR-485 is missing because the extractor drops bulletins whose title mentions works.
+
 ## Pipeline
 
 | Step | Script | Output |
@@ -33,6 +41,7 @@ Model window: January 2023 to November 2026, 26 INMET stations, 23,118 station-d
 | Daily rain per station (local day, at least 20 valid hours) | `scripts/build_rain.py` | `data/processed/rain_daily.csv` |
 | Join, risk bands, alert thresholds and models | `scripts/rain_threshold.py` | `outputs/` |
 | Files for the dashboard | `scripts/export_dashboard.py` | `outputs/dashboard/` |
+| December 2026 reports from RPC (g1 Paraná) | `scripts/crawl_g1.py`, `scripts/build_rpc_december.py` | `outputs/dashboard/rpc_december.json` |
 
 ```bash
 python scripts/crawl_aen.py Infraestrutura-e-Logistica data/raw/aen_infra_links.csv
@@ -66,7 +75,8 @@ PR_GEOJSON=path/to/br_pr.json python scripts/export_dashboard.py
 
 - Agência Estadual de Notícias do Paraná: DER-PR road bulletins
 - INMET: historical hourly data from automatic stations (portal.inmet.gov.br)
-- Municipality coordinates: [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros)
+- RPC / g1 Paraná: news reports for December 2026 (facts only, each linked)
+- Municipality coordinates: [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (Alto Paraíso, PR, corrected by hand: the file places it in the southwest)
 - State outline: [giuliano-oliveira/geodata-br-states](https://github.com/giuliano-oliveira/geodata-br-states)
 
 ## Author

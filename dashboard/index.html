@@ -26,13 +26,23 @@
 .rr-kpi.hot .v{color:var(--hot)}.rr-kpi.rain .v{color:var(--rain)}
 .rr-note{font-size:12.5px;color:var(--mute);text-align:left!important}
 .rr-mapbox{position:relative}
-.rr-map{width:100%;aspect-ratio:1.47;display:block}
+.rr-map{width:100%;display:block}
+.rr-drawbox{position:relative;min-height:240px}
 .rr-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .rr-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;min-height:32px}
 .rr-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .rr-chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .rr-chip:focus-visible,.rr-btn:focus-visible,.rr input:focus-visible,.rr select:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
 .rr-sec{}
+.rr-kpis3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rr-tl{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:0}
+.rr-tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.rr-tl .dt{font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+.rr-tl .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:14.5px}
+.rr-tl .tx{font-size:14px;color:var(--ink);margin-top:3px}
+.rr-tl .ft{font-size:12.5px;color:var(--mute);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.rr-tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:#eef0f4;color:#14204a}
+.rr-tag.d{background:#fde8e3;color:#b23a1d}.rr-tag.f{background:#e8f1fb;color:#1f5f9f}
 .rr-sub{font-size:15px;color:var(--mute);margin:0 0 16px;text-align:left!important}
 .rr-sub b{color:var(--ink)}
 .rr-two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:start}
@@ -76,7 +86,8 @@
 @media(max-width:860px){.rr-hero,.rr-sub{font-size:15px;color:var(--mute);margin:0 0 16px;text-align:left!important}
 .rr-sub b{color:var(--ink)}
 .rr-two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.rr p{text-align:left}}
+@media(max-width:860px){.rr-kpis3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rr-tl li{grid-template-columns:minmax(0,1fr);gap:2px}.rr p{text-align:left}}
 </style>
 
 <div class="rr">
@@ -96,7 +107,7 @@
     </div>
     <div class="rr-mapbox" id="map-card" data-embeddable>
       <h3>Where rain closed state roads</h3>
-      <svg class="rr-map" data-draw="map" data-source="events stations outline" role="img" aria-label="Map of Paraná with each rain closure as a dot coloured by its cause, and INMET stations as small triangles"></svg>
+      <div class="rr-drawbox" data-draw="map" data-source="events stations outline rpc" role="img" aria-label="Map of Paraná with each rain closure as a dot coloured by its cause, and INMET stations as small triangles"></div>
       <div class="rr-legend" id="legend" aria-label="Filter the map by cause">
         <button type="button" class="rr-chip" data-cause="Flooding" aria-pressed="false"><i style="background:#2f7fd1"></i>Flooding</button>
         <button type="button" class="rr-chip" data-cause="Embankment failure" aria-pressed="false"><i style="background:#e4572e"></i>Embankment failure</button>
@@ -106,9 +117,22 @@
         <button type="button" class="rr-chip" data-cause="Fallen trees" aria-pressed="false"><i style="background:#3a9d5d"></i>Fallen trees</button>
         <button type="button" class="rr-chip" data-cause="Not stated" aria-pressed="false"><i style="background:#9aa3ad"></i>Not stated</button>
       </div>
-      <p class="rr-note">Filled dot: total closure. Ring: one lane or stop-and-go. Triangle: INMET automatic station. Dots sit on the town the bulletin names, not the exact kilometre.</p>
+      <p class="rr-note">Filled dot: total closure. Ring: one lane or stop-and-go. Triangle: INMET automatic station. Dark square: BR-487 closure reported by RPC. Dots sit on the town the bulletin names, not the exact kilometre.</p>
     </div>
   </header>
+
+  <section class="rr-sec" id="december">
+    <p class="rr-kicker">December 2026 · reported by RPC</p>
+    <h2>The December storms, as the news covered them</h2>
+    <p class="rr-sub">INMET's rain data stops on 30 November, so these days are not in the model. RPC's reports fill in what the DER bulletins leave out.</p>
+    <div class="rr-kpis rr-kpis3" id="dec-kpis" data-embeddable>
+      <div class="rr-kpi hot"><span class="v" data-draw="d-deaths" data-source="dec_summary" data-field="deaths" data-row="0">—</span><span class="l">deaths on state roads damaged by the rain: a bridge collapse, a hole in the asphalt, a landslide</span></div>
+      <div class="rr-kpi"><span class="v" data-draw="d-fed" data-source="dec_summary" data-field="federal" data-row="0">—</span><span class="l">federal road closures on BR-487, outside DER-PR's bulletins</span></div>
+      <div class="rr-kpi rain"><span class="v" data-draw="d-mm" data-source="rpc" data-field="rain_mm" data-where="road=PR-468">—</span><span class="l">of rain from midnight to the morning a car fell into a hole on the PR-468 in Mariluz (Simepar)</span></div>
+    </div>
+    <ol class="rr-tl" data-draw="dec-tl" data-source="rpc" aria-label="Timeline of December 2026 reports"></ol>
+    <p class="rr-note">The RPC list for 13 December names seven roads. Five match closures in my DER data. PR-485 is missing because my filter drops bulletins whose title mentions works, and that day's bulletin did. PR-592 was closed at a culvert replacement site, which the rain then hit.</p>
+  </section>
 
   <section class="rr-sec rr-one" id="risk">
     <h2>Below 50 mm the risk is near zero, then it climbs fast</h2>
@@ -125,7 +149,7 @@
     <p class="rr-sub">Each dot is one closure. Dots on the left are mostly river floods and slow slope failures.</p>
     <div class="rr-card" id="strip-card" data-embeddable>
       <h3>Rain in the 72 h before each closure (log scale)</h3>
-      <svg class="rr-chart" data-draw="strip" data-source="events baseline" role="img" aria-label="Dot plot of 72-hour rain before each closure, compared with a typical day and the 90th percentile day"></svg>
+      <div class="rr-drawbox" data-draw="strip" data-source="events baseline" role="img" aria-label="Dot plot of 72-hour rain before each closure, compared with a typical day and the 90th percentile day"></div>
     </div>
   </section>
 
@@ -255,6 +279,12 @@ dash.calc('one_in', {
   inputs: ['risk_bins'],
   fn: (risk_bins) => { const b = risk_bins.find(r => r.band === '≥150'); return [{one_in: b && b.p_pct ? Math.round(100 / b.p_pct) : null}]; }
 });
+dash.calc('dec_summary', {
+  title: 'December 2026 counts from RPC', description: 'Deaths on rain-damaged state roads and BR-487 closures in the RPC reports.',
+  inputs: ['rpc'],
+  fn: (rpc) => [{deaths: rpc.filter(r => String(r.road).startsWith('PR')).reduce((a, r) => a + (+r.deaths || 0), 0),
+                 federal: rpc.filter(r => r.kind === 'Federal road closure').length}]
+});
 dash.calc('spring', {
   title: 'Share of closures in Oct–Dec', description: 'Closures whose first bulletin falls in October, November or December, as a share of all closures.',
   inputs: ['events'],
@@ -281,15 +311,33 @@ dash.draw('k-caught', el => { const r = one('alert'); const a = r && r.find(x =>
 dash.draw('k-auc', el => { const r = one('models'); const m = r && r.find(x => x.features === 'r72 only' && x.model === 'Logistic regression'); txt(el, m ? d3.format('.2f')(m.auc) : '—'); });
 dash.draw('k-spring', el => { const r = one('spring'); txt(el, r && r[0].pct != null ? d3.format('.0f')(r[0].pct) + '%' : '—'); });
 
-function tipper(el) {
-  let t = el.parentNode.querySelector(':scope > .rr-tip');
-  return t;
-}
+
+dash.draw('d-deaths', el => { const r = one('dec_summary'); txt(el, r ? r[0].deaths : '—'); });
+dash.draw('d-fed', el => { const r = one('dec_summary'); txt(el, r ? r[0].federal : '—'); });
+dash.draw('d-mm', el => { const r = one('rpc'); const x = r && r.find(v => v.road === 'PR-468'); txt(el, x && x.rain_mm != null ? d3.format('.1f')(x.rain_mm) + ' mm' : '—'); });
+dash.draw('dec-tl', el => {
+  const d = dash.data('rpc');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map(r => {
+    const li = document.createElement('li');
+    const dt = document.createElement('div'); dt.className = 'dt'; dt.textContent = d3.utcFormat('%d %b')(new Date(r.date));
+    const body = document.createElement('div');
+    const hd = document.createElement('div'); hd.className = 'hd';
+    const tag = document.createElement('span'); tag.className = 'rr-tag' + (r.deaths > 0 ? ' d' : r.kind === 'Federal road closure' ? ' f' : ''); tag.textContent = r.kind;
+    const ttl = document.createElement('span'); ttl.textContent = [r.road, r.place].filter(Boolean).join(' · ');
+    hd.append(tag, ttl);
+    const tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = r.what;
+    const ft = document.createElement('div'); ft.className = 'ft';
+    if (r.roads_n > 0) { const m = document.createElement('span'); m.textContent = r.roads_in_der === r.roads_n ? 'Also in DER-PR bulletins' : r.roads_in_der > 0 ? `${r.roads_in_der} of ${r.roads_n} roads also in DER-PR bulletins` : 'Not in DER-PR bulletins'; ft.append(m); }
+    if (/^https:\/\//.test(r.url || '')) { const a = document.createElement('a'); a.href = r.url; a.textContent = 'RPC / g1'; ft.append(a); }
+    body.append(hd, tx, ft); li.append(dt, body); return li;
+  }));
+});
 
 /* ---------- map ---------- */
 dash.draw('map', el => {
   const ev = dash.data('events'), st = dash.data('stations'), ol = dash.data('outline');
-  const svg = d3.select(el);
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('class', 'rr-map');
   if (ev.status !== 'ok' || ol.status !== 'ok' || !ol.data || !ol.data.geometry) { svg.selectAll('*').remove(); return; }
   const W = el.clientWidth || 600, H = Math.max(300, Math.round(W * 0.68));
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
@@ -303,7 +351,7 @@ dash.draw('map', el => {
     .style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.2).attr('class', 'st');
   const picked = window.RR.picked;
   const rows = ev.data.filter(e => e.lat != null);
-  const tip = d3.select(el.parentNode).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
+  const tip = d3.select(el).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
   const r = Math.max(4.5, Math.min(7, W / 95));
   const g = svg.append('g');
   g.selectAll('circle').data(rows).join('circle')
@@ -314,11 +362,26 @@ dash.draw('map', el => {
     .style('opacity', d => !picked.size || picked.has(d.cause) ? 1 : .12)
     .style('cursor', 'pointer')
     .on('pointerenter pointermove', (e, d) => {
-      const box = el.parentNode.getBoundingClientRect(); const x = e.clientX - box.left, y = e.clientY - box.top;
+      const box = el.getBoundingClientRect(); const x = e.clientX - box.left, y = e.clientY - box.top;
       tip.style('opacity', 1).html('');
       tip.append('b').text(`${d.road} · ${d.place || ''}`); tip.append('br');
       tip.append('span').text(`${d3.utcFormat('%d %b %Y')(new Date(d.start))} · ${d.status} closure · ${d.cause}`); tip.append('br');
       tip.append('span').text(d.r72 != null ? `${d3.format('.0f')(d.r72)} mm in 72 h at ${d.station} (${d3.format('.0f')(d.dist_km)} km)` : 'No station data for this day');
+      const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, x + 12), box.width - tw) + 'px').style('top', (y + 14) + 'px');
+    })
+    .on('pointerleave', () => tip.style('opacity', 0));
+  const rp = dash.data('rpc');
+  const fed = rp.status === 'ok' ? rp.data.filter(x => x.kind === 'Federal road closure' && x.lat != null) : [];
+  svg.append('g').selectAll('rect').data(fed).join('rect')
+    .attr('x', d => proj([d.lon, d.lat])[0] - r).attr('y', d => proj([d.lon, d.lat])[1] - r).attr('width', 2 * r).attr('height', 2 * r)
+    .style('fill', '#14204a').style('stroke', '#fff').style('stroke-width', 1.2).style('cursor', 'pointer')
+    .style('opacity', !picked.size ? 1 : .12)
+    .on('pointerenter pointermove', (e, d) => {
+      const box = el.getBoundingClientRect(); const x = e.clientX - box.left, y = e.clientY - box.top;
+      tip.style('opacity', 1).html('');
+      tip.append('b').text(`${d.road} · ${d.place}`); tip.append('br');
+      tip.append('span').text(`${d3.utcFormat('%d %b %Y')(new Date(d.date))} · federal road, reported by RPC`); tip.append('br');
+      tip.append('span').text(d.what);
       const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, x + 12), box.width - tw) + 'px').style('top', (y + 14) + 'px');
     })
     .on('pointerleave', () => tip.style('opacity', 0));
@@ -349,7 +412,7 @@ dash.draw('bins', el => {
 
 /* ---------- strip ---------- */
 dash.draw('strip', el => {
-  const ev = dash.data('events'), b = dash.data('baseline'); const svg = d3.select(el);
+  const ev = dash.data('events'), b = dash.data('baseline'); const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('class', 'rr-chart');
   if (ev.status !== 'ok' || b.status !== 'ok') { svg.selectAll('*').remove(); return; }
   const rows = ev.data.filter(e => e.in_model === 1 && e.r72 != null); const base = b.data[0];
   const W = el.clientWidth || 520, H = 230, m = {t: 30, r: 16, b: 34, l: 16};
@@ -368,11 +431,11 @@ dash.draw('strip', el => {
   const r = 5.5, mid = (m.t + H - m.b) / 2, placed = [];
   const pts = rows.map(e => ({e, x: x(Math.max(1, e.r72))})).sort((a, b) => a.x - b.x);
   pts.forEach(p => { let k = 0, y; for (;;) { y = mid + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (2 * r + 1); if (!placed.some(q => Math.abs(q.x - p.x) < 2 * r && Math.abs(q.y - y) < 2 * r)) break; k++; } p.y = y; placed.push(p); });
-  const tip = d3.select(el.parentNode).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
+  const tip = d3.select(el).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
   svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', p => p.x).attr('cy', p => p.y).attr('r', r)
     .style('fill', p => window.RR.COL[p.e.cause]).style('fill-opacity', .85).style('stroke', 'var(--color-bg)').style('stroke-width', 1)
     .on('pointerenter pointermove', (ev2, p) => {
-      const box = el.parentNode.getBoundingClientRect(); const x0 = ev2.clientX - box.left, y0 = ev2.clientY - box.top;
+      const box = el.getBoundingClientRect(); const x0 = ev2.clientX - box.left, y0 = ev2.clientY - box.top;
       tip.style('opacity', 1).html(''); tip.append('b').text(`${p.e.road} · ${p.e.place}`); tip.append('br');
       tip.append('span').text(`${d3.format('.0f')(p.e.r72)} mm in 72 h · ${p.e.cause}`);
       const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, x0 + 12), box.width - tw) + 'px').style('top', (y0 + 14) + 'px');
