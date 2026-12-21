@@ -56,7 +56,7 @@ const files = {
 
 http.createServer((req, res) => {
   const u = req.url.split('?')[0];
-  if (u === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(harness(/[?&]demo\b/.test(req.url))); }
+  if (u === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(harness(/[?&]demodash-root{padding:24px}b/.test(req.url))); }
   const f = files[u];
   if (!f || !fs.existsSync(f[0])) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': f[1] }); res.end(fs.readFileSync(f[0]));

@@ -2,8 +2,11 @@
 <meta name="dash-form" content="freeform">
 <link rel="stylesheet" href="fonts.css">
 <style>
-.rr{--ink:var(--color-fg);--mute:var(--color-fg-muted);--line:var(--color-border-line);--panel:var(--color-panel);--rain:#2f7fd1;--hot:#e4572e;--amber:#f0a202;
-  font-family:'Poppins',var(--font-anthropic-sans),system-ui,sans-serif;color:var(--ink);font-size:15.5px;line-height:1.6;max-width:1240px;margin:0 auto}
+#dash-root{--dash-gutter:0}
+.rr{--color-fg:#1d2433;--color-fg-muted:#667085;--color-bg:#fff;--color-panel:#f5f7fa;--color-border-line:#eceef2;--cds-text-secondary:#667085;--cds-chart-axis:#cfd5dc;--cds-chart-grid:#eceef2;--cds-chart-reference:#9aa1ad;--cds-surface-popover:#fff;--cds-border:#e3e6ec;--cds-shadow-popover:0 6px 20px rgba(20,32,74,.12);
+  color-scheme:light;background:#f2f3f6;display:flex;flex-direction:column;gap:16px;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  --ink:var(--color-fg);--mute:var(--color-fg-muted);--line:var(--color-border-line);--panel:var(--color-panel);--rain:#2f7fd1;--hot:#e4572e;--amber:#f0a202;
+  font-family:'Poppins',var(--font-anthropic-sans),system-ui,sans-serif;color:var(--ink);font-size:15.5px;line-height:1.6;}
 .rr *{box-sizing:border-box;min-width:0}
 .rr p{text-align:justify;hyphens:auto}
 .rr h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:.2em 0 .45em;text-align:left}
@@ -11,7 +14,8 @@
 .rr h3{font-size:15px;font-weight:600;margin:0 0 .3em}
 .rr a{color:var(--rain)}
 .rr-kicker{font-size:13px;font-weight:600;color:var(--hot);margin:0;text-align:left!important}
-.rr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start;padding:8px 0 28px;border-bottom:1px solid var(--line)}
+.rr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+.rr-hero,.rr-sec,.rr-author{background:#fff;border-radius:24px;padding:22px clamp(16px,2.4vw,30px);border:0}
 .rr-lede{font-size:16.5px;color:var(--ink)}
 .rr-lede b,.rr-num{font-weight:700;font-variant-numeric:tabular-nums}
 .rr-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
@@ -28,7 +32,7 @@
 .rr-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .rr-chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .rr-chip:focus-visible,.rr-btn:focus-visible,.rr input:focus-visible,.rr select:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
-.rr-sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.rr-sec{}
 .rr-sub{font-size:15px;color:var(--mute);margin:0 0 16px;text-align:left!important}
 .rr-sub b{color:var(--ink)}
 .rr-two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:start}
@@ -63,7 +67,7 @@
 .rr details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;background:var(--panel)}
 .rr summary{cursor:pointer;font-weight:600}
 .rr details ol,.rr details ul{padding-left:1.2em}.rr details li{margin:.35em 0;text-align:justify}
-.rr-author{display:flex;gap:16px;align-items:center;padding:26px 0 8px;flex-wrap:wrap}
+.rr-author{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rr-author img{width:64px;height:64px;border-radius:50%;object-fit:cover}
 .rr-author .who{font-weight:700;font-size:16px}.rr-author .role{color:var(--mute);font-size:13.5px}
 .rr-btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)!important;min-height:44px}
@@ -78,8 +82,8 @@
 <div class="rr">
   <header class="rr-hero" id="top">
     <div>
-      <p class="rr-kicker">Paraná state roads · rain closures, 2019–2026</p>
-      <h1 id="title">Three days of rain, not one storm, is what closes Paraná's state roads</h1>
+      <p class="rr-kicker">Rain closures and rainfall, 2019–2026</p>
+      <h1 id="title">Paraná's state roads in the rain</h1>
       <div class="rr-kpis" id="kpis" data-embeddable>
         <div class="rr-kpi"><span class="v" data-draw="k-events" data-source="kpis" data-field="events" data-row="0">—</span><span class="l">state road closures caused by rain, taken from DER-PR bulletins</span></div>
         <div class="rr-kpi rain"><span class="v" data-draw="k-med" data-source="kpis" data-field="median_r72" data-row="0">—</span><span class="l">median rain in the 72 h before a closure. Ordinary day: <b class="rr-num" data-draw="k-typ" data-source="baseline" data-field="median_r72_all" data-row="0">—</b></span></div>
