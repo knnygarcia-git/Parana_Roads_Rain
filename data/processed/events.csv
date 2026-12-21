@@ -1,0 +1,77 @@
+road,start,end,n_mentions,total,causes,kms,first_title
+BR-153,2019-03-17,2019-03-17,1,1,embankment,,"Acesso a Telêmaco Borba está
+temporariamente interditado"
+BR-277,2023-10-08,2023-10-08,1,1,,,Rodovia entre Irati e Inácio Martins é bloqueada após rio transbordar
+BR-277,2024-12-10,2024-12-10,1,1,,309,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-082,2026-12-09,2026-12-19,20,1,bridge_culvert|embankment|erosion|flooding,308|522|539|601|604|605|613,Chuvas provocam bloqueios totais e alagamentos em rodovias estaduais
+PR-090,2023-03-15,2023-03-15,1,1,,44,"PR-090, em Campo Largo, está interditada devido a novo escorregamento de terra"
+PR-090,2023-11-01,2023-11-24,4,0,bridge_culvert,48,Chuvas: rodovias estaduais têm dois novos pontos com bloqueio total e um trecho liberado
+PR-092,2023-03-29,2023-03-29,1,0,landslide,137,"Após queda de barreira, DER/PR libera meia pista da PR-092, em Doutor Ulysses"
+PR-092,2023-10-29,2023-11-01,3,1,tree_debris,40,DER-PR divulga novos trechos de estradas afetados pelas chuvas
+PR-092,2024-12-10,2024-12-10,2,1,embankment|erosion,37,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-092,2026-10-15,2026-10-15,1,1,landslide,79,Chuvas: DER/PR alerta que quatro rodovias estaduais estão totalmente interditadas
+PR-151,2023-10-12,2023-10-29,2,1,bridge_culvert,,Chuvas bloqueiam ponte entre São Mateus do Sul e o município catarinense de Três Barras
+PR-160,2019-03-17,2019-03-17,1,1,embankment,,"Acesso a Telêmaco Borba está
+temporariamente interditado"
+PR-160,2025-03-25,2025-03-25,1,1,flooding,,Ruas de acesso à PR-160 em Telêmaco Borba serão bloqueadas a partir desta quarta
+PR-160,2025-06-26,2025-06-26,1,1,landslide,214,PR-160 em Telêmaco Borba tem 3ª faixa bloqueada por risco de queda de barreira
+PR-170,2023-10-30,2023-12-07,33,1,embankment,389|468|473,DER/PR atualiza situação das rodovias estaduais afetadas pelas chuvas
+PR-182,2022-10-12,2022-10-12,1,1,landslide,,Chuvas provocam deslizamento na PR-182 e exigem cautela nas rodovias do Sudoeste
+PR-182,2022-11-22,2022-11-22,1,1,landslide,,Estado inicia trabalhos para restaurar trecho da PR-182 interditado após deslizamento
+PR-182,2026-12-09,2026-12-19,11,1,bridge_culvert|embankment|erosion,138|148,Chuvas provocam bloqueios totais e alagamentos em rodovias estaduais
+PR-218,2024-02-15,2024-02-15,1,1,bridge_culvert|embankment,394,PR-218 está bloqueada entre Amaporã e Paranavaí devido às chuvas
+PR-218,2026-12-18,2026-12-19,2,1,embankment,34,DER/PR alerta sobre viagens noturnas e atualiza bloqueios nas rodovias estaduais
+PR-239,2023-11-01,2023-11-24,4,1,,349,Chuvas: rodovias estaduais têm dois novos pontos com bloqueio total e um trecho liberado
+PR-281,2023-10-30,2023-11-17,10,1,flooding|landslide,595,DER/PR atualiza situação das rodovias estaduais afetadas pelas chuvas
+PR-281,2026-10-24,2026-10-24,1,1,landslide,595,Governo do Estado monitora rodovias estaduais; chuva intensa causa deslizamento em encostas
+PR-317,2024-12-10,2024-12-10,1,1,bridge_culvert,,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-323,2023-11-01,2023-11-01,1,1,bridge_culvert|flooding,,"Ponte do Rio Ivaí é bloqueada na PR-323, entre Doutor Camargo e Jussara"
+PR-323,2026-12-10,2026-12-19,8,1,bridge_culvert|embankment|erosion|flooding,3|61|85|254,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-340,2026-10-21,2026-10-21,1,1,landslide,,DER-PR informa interdição da PR-340 entre Tunas do Paraná e Cerro Azul nesta quinta
+PR-364,2023-10-08,2023-11-05,7,1,flooding,100,Rodovia entre Irati e Inácio Martins é bloqueada após rio transbordar
+PR-364,2024-12-10,2024-12-10,1,1,,309,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-410,2022-11-29,2022-12-03,2,1,landslide,6|8,"Após chuvas intensas, três rodovias do Litoral têm pontos com bloqueio"
+PR-410,2023-01-05,2023-01-11,2,1,landslide,,"Para priorizar a segurança dos usuários, Estrada da Graciosa permanece bloqueada"
+PR-410,2023-03-15,2023-03-15,1,1,,,"Com 300 mm de chuvas em cinco dias, DER-PR fecha momentaneamente a Graciosa"
+PR-410,2023-06-13,2023-06-13,1,1,,,Estrada da Graciosa é fechada temporariamente devido ao excesso de chuvas
+PR-410,2023-07-18,2023-07-18,1,1,landslide,11,Estrada da Graciosa é bloqueada após deslizamento de terra no km 11
+PR-412,2024-01-24,2024-01-24,1,1,landslide,21,"Após queda de barreira, PR-412 em Guaratuba está bloqueada; ferry boat segue operando"
+PR-433,2023-10-30,2023-11-17,15,1,flooding,26,DER/PR atualiza situação das rodovias estaduais afetadas pelas chuvas
+PR-438,2023-10-29,2023-10-29,1,1,,,DER-PR divulga novos trechos de estradas afetados pelas chuvas
+PR-445,2024-09-27,2024-09-27,1,1,,,PR-445 está interditada em Irerê após danos causados pela chuva em viaduto
+PR-451,2026-12-19,2026-12-19,1,1,bridge_culvert|embankment,6,DER/PR alerta para seis novas interdições em rodovias neste sábado após fortes chuvas
+PR-458,2026-12-10,2026-12-10,1,1,flooding,,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-459,2023-10-31,2023-11-17,5,1,flooding,145,Rodovias estaduais têm novos pontos com bloqueio total; trechos estão sinalizados
+PR-460,2026-10-14,2026-10-14,1,0,embankment,8,DER/PR alerta para interdição e sistema pare e siga na PR-460 após chuvas
+PR-461,2026-12-10,2026-12-11,2,1,bridge_culvert|embankment|erosion,38,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-464,2026-10-15,2026-10-15,1,1,erosion,17,Chuvas: DER/PR alerta que quatro rodovias estaduais estão totalmente interditadas
+PR-464,2026-12-17,2026-12-19,3,0,bridge_culvert|embankment|erosion,17,Atualização: confira a situação das rodovias estaduais após danos pelas chuvas
+PR-466,2026-12-19,2026-12-19,4,1,bridge_culvert|flooding,56|75|82,DER/PR alerta para seis novas interdições em rodovias neste sábado após fortes chuvas
+PR-468,2026-12-15,2026-12-19,4,1,,85,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-477,2026-12-09,2026-12-19,7,1,erosion,5|6,Chuvas provocam bloqueios totais e alagamentos em rodovias estaduais
+PR-479,2026-12-15,2026-12-19,5,1,bridge_culvert|embankment|erosion,61,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-481,2023-10-30,2023-11-01,3,1,flooding,,DER/PR atualiza situação das rodovias estaduais afetadas pelas chuvas
+PR-482,2026-12-15,2026-12-19,10,1,bridge_culvert|embankment|erosion,18|99|522,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-492,2023-03-06,2023-03-06,1,1,,11,Rodovia em Tamboara é interditada devido aos danos causados pelas chuvas
+PR-492,2026-12-10,2026-12-19,7,1,bridge_culvert|embankment,23,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-494,2026-12-17,2026-12-19,3,0,bridge_culvert|embankment|erosion,17,Atualização: confira a situação das rodovias estaduais após danos pelas chuvas
+PR-535,2026-12-15,2026-12-19,4,1,bridge_culvert|embankment|erosion,30,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-554,2023-10-31,2023-11-02,3,1,bridge_culvert|flooding,,Rodovias estaduais têm novos pontos com bloqueio total; trechos estão sinalizados
+PR-554,2024-12-10,2024-12-10,1,1,bridge_culvert|flooding,,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-554,2026-10-15,2026-10-15,1,1,bridge_culvert,,Chuvas: DER/PR alerta que quatro rodovias estaduais estão totalmente interditadas
+PR-554,2026-12-10,2026-12-10,1,1,flooding,3,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-559,2024-12-10,2024-12-10,1,1,bridge_culvert|flooding,,Três bloqueios totais: DER/PR divulga condições de rodovias estaduais após as chuvas
+PR-559,2026-10-15,2026-10-15,1,1,bridge_culvert,,Chuvas: DER/PR alerta que quatro rodovias estaduais estão totalmente interditadas
+PR-578,2023-11-09,2023-11-24,10,1,erosion|flooding,,Balanço das rodovias estaduais traz novo bloqueio em Santa Cruz de Monte Castelo
+PR-592,2023-11-05,2023-11-05,1,1,flooding,,Ponte sobre o Rio Negro entre São Mateus do Sul e Três Barras (SC) está com bloqueio total
+PR-592,2026-10-15,2026-10-15,1,1,bridge_culvert|embankment,15,Chuvas: DER/PR alerta que quatro rodovias estaduais estão totalmente interditadas
+PR-592,2026-12-18,2026-12-19,2,1,bridge_culvert|embankment,15,DER/PR alerta sobre viagens noturnas e atualiza bloqueios nas rodovias estaduais
+PR-650,2026-12-09,2026-12-19,3,1,flooding,4|5,Chuvas provocam bloqueios totais e alagamentos em rodovias estaduais
+PR-680,2026-12-15,2026-12-19,8,1,bridge_culvert|embankment|erosion,17|18|99,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-682,2026-12-17,2026-12-19,8,1,bridge_culvert|embankment|erosion,601|605|613,Atualização: confira a situação das rodovias estaduais após danos pelas chuvas
+PR-685,2026-12-10,2026-12-19,5,1,bridge_culvert|embankment,23,Chuvas provocam 6 bloqueios totais em rodovias no Noroeste; trechos no Norte são liberados
+PR-850,2026-12-15,2026-12-15,1,1,flooding,4,DER/PR atualiza boletim de interdições em rodovias estaduais após fortes chuvas
+PR-969,2026-12-17,2026-12-19,6,1,bridge_culvert|erosion,138|148,Atualização: confira a situação das rodovias estaduais após danos pelas chuvas
+PRC-466,2023-11-05,2023-11-24,13,1,embankment,,Ponte sobre o Rio Negro entre São Mateus do Sul e Três Barras (SC) está com bloqueio total
+PRC-476,2023-10-30,2023-10-31,2,1,bridge_culvert,362,DER/PR atualiza situação das rodovias estaduais afetadas pelas chuvas
+PRC-476,2024-01-20,2024-01-20,1,1,bridge_culvert|landslide,361,Rodovia de União da Vitória é bloqueada após queda de rochas
