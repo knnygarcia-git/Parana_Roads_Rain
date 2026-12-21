@@ -1,0 +1,498 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="fonts.css">
+<style>
+.rr{--ink:var(--color-fg);--mute:var(--color-fg-muted);--line:var(--color-border-line);--panel:var(--color-panel);--rain:#2f7fd1;--hot:#e4572e;--amber:#f0a202;
+  font-family:'Poppins',var(--font-anthropic-sans),system-ui,sans-serif;color:var(--ink);font-size:15.5px;line-height:1.6;max-width:1240px;margin:0 auto}
+.rr *{box-sizing:border-box;min-width:0}
+.rr p{text-align:justify;hyphens:auto}
+.rr h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:.2em 0 .45em;text-align:left}
+.rr h2{font-size:clamp(21px,2.3vw,28px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0 0 .4em}
+.rr h3{font-size:15px;font-weight:600;margin:0 0 .3em}
+.rr a{color:var(--rain)}
+.rr-kicker{font-size:13px;font-weight:600;color:var(--hot);margin:0;text-align:left!important}
+.rr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start;padding:8px 0 28px;border-bottom:1px solid var(--line)}
+.rr-lede{font-size:16.5px;color:var(--ink)}
+.rr-lede b,.rr-num{font-weight:700;font-variant-numeric:tabular-nums}
+.rr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.rr-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.rr-kpi .v{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;display:block}
+.rr-kpi .l{font-size:12.5px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.rr-kpi.hot .v{color:var(--hot)}.rr-kpi.rain .v{color:var(--rain)}
+.rr-note{font-size:12.5px;color:var(--mute);text-align:left!important}
+.rr-mapbox{position:relative}
+.rr-map{width:100%;aspect-ratio:1.47;display:block}
+.rr-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rr-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;min-height:32px}
+.rr-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rr-chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rr-chip:focus-visible,.rr-btn:focus-visible,.rr input:focus-visible,.rr select:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
+.rr-sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.rr-two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,44px);align-items:start}
+.rr-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);position:relative}
+.rr-chart{width:100%;display:block}
+.rr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.4;max-width:260px;z-index:5;color:var(--ink)}
+.rr-tip b{font-weight:600}.rr-tip span{color:var(--cds-text-secondary)}
+.rr svg text{font-family:inherit}
+.rr .ax text{fill:var(--cds-text-secondary);font-size:11.5px}
+.rr .ax path,.rr .ax line{stroke:var(--cds-chart-axis)}
+.rr .grid line{stroke:var(--cds-chart-grid)}
+.rr-slider{display:flex;align-items:center;gap:14px;margin:6px 0 16px;flex-wrap:wrap}
+.rr-slider input{flex:1 1 220px;accent-color:var(--hot);height:44px}
+.rr-slider output{font-size:26px;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums;min-width:90px}
+.rr-meter{margin:12px 0}
+.rr-meter .top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.rr-meter .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}
+.rr-meter .bar i{display:block;height:100%;border-radius:6px}
+.rr-big{font-size:15px}
+.rr-tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.rr-tools input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--color-bg);color:var(--ink);flex:1 1 220px;min-height:44px}
+.rr-tools select{min-height:44px;font-size:15px}
+.rr-tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.rr table{border-collapse:collapse;width:100%;font-size:13.5px}
+.rr th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+.rr td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rr td.nw{white-space:nowrap}
+.rr td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rr td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.rr-pill{font-size:11.5px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);white-space:nowrap}
+.rr-pill.t{border-color:var(--hot);color:var(--hot)}
+.rr details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;background:var(--panel)}
+.rr summary{cursor:pointer;font-weight:600}
+.rr details ol,.rr details ul{padding-left:1.2em}.rr details li{margin:.35em 0;text-align:justify}
+.rr-author{display:flex;gap:16px;align-items:center;padding:26px 0 8px;flex-wrap:wrap}
+.rr-author img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.rr-author .who{font-weight:700;font-size:16px}.rr-author .role{color:var(--mute);font-size:13.5px}
+.rr-btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)!important;min-height:44px}
+.rr-btn.li{background:#0a66c2;border-color:#0a66c2;color:#fff!important}
+.rr-live{border-left:3px solid var(--amber);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;font-size:13.5px;margin-top:14px}
+@media(max-width:860px){.rr-hero,.rr-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rr-kpis{grid-template-columns:minmax(0,1fr)}.rr p{text-align:left}}
+</style>
+
+<div class="rr">
+  <header class="rr-hero" id="top">
+    <div>
+      <p class="rr-kicker">Paraná state roads · rain closures, 2019–2026</p>
+      <h1 id="title">Three days of rain, not one storm, is what closes Paraná's state roads</h1>
+      <p class="rr-lede">I went through the road bulletins that DER-PR publishes on the state news agency and pulled out every state highway closed or narrowed by rain: <b data-draw="k-events" data-source="kpis" data-field="events" data-row="0">—</b> closures. Then I matched each one to the nearest INMET weather station. On the day a road closed, that station had logged a median of <b data-draw="k-med" data-source="kpis" data-field="median_r72" data-row="0">—</b> of rain over 72 hours. On an ordinary day it logs <b data-draw="k-typ" data-source="baseline" data-field="median_r72_all" data-row="0">—</b>.</p>
+      <div class="rr-kpis" id="kpis" data-embeddable>
+        <div class="rr-kpi hot"><span class="v" data-draw="k-p150" data-source="risk_bins" data-field="p_pct" data-where="band=≥150">—</span><span class="l">of station-days with 150 mm or more in 72 h had a road closure nearby</span></div>
+        <div class="rr-kpi rain"><span class="v" data-draw="k-caught" data-source="alert" data-field="caught_pct" data-where="mm=50">—</span><span class="l">of closures came after 50 mm or more in 72 h, a level reached on 1 day in 10</span></div>
+        <div class="rr-kpi"><span class="v" data-draw="k-auc" data-source="models" data-field="auc" data-where="features=r72 only&amp;model=Logistic regression">—</span><span class="l">AUC of a one-variable logistic model, each year tested on data it never saw</span></div>
+      </div>
+      <p class="rr-note">Analysis window for the rain model: January 2023 to November 2026, the period with consistent bulletins and station data. Closures from December 2026 are on the map but not in the model yet (INMET's yearly file ends in November).</p>
+    </div>
+    <div class="rr-mapbox" id="map-card" data-embeddable>
+      <h3>Where rain closed state roads</h3>
+      <svg class="rr-map" data-draw="map" data-source="events stations outline" role="img" aria-label="Map of Paraná with each rain closure as a dot coloured by its cause, and INMET stations as small triangles"></svg>
+      <div class="rr-legend" id="legend" aria-label="Filter the map by cause">
+        <button type="button" class="rr-chip" data-cause="Flooding" aria-pressed="false"><i style="background:#2f7fd1"></i>Flooding</button>
+        <button type="button" class="rr-chip" data-cause="Embankment failure" aria-pressed="false"><i style="background:#e4572e"></i>Embankment failure</button>
+        <button type="button" class="rr-chip" data-cause="Landslide" aria-pressed="false"><i style="background:#8c5a2b"></i>Landslide</button>
+        <button type="button" class="rr-chip" data-cause="Bridge or culvert" aria-pressed="false"><i style="background:#6a4c93"></i>Bridge or culvert</button>
+        <button type="button" class="rr-chip" data-cause="Erosion / crater" aria-pressed="false"><i style="background:#f0a202"></i>Erosion / crater</button>
+        <button type="button" class="rr-chip" data-cause="Fallen trees" aria-pressed="false"><i style="background:#3a9d5d"></i>Fallen trees</button>
+        <button type="button" class="rr-chip" data-cause="Not stated" aria-pressed="false"><i style="background:#9aa3ad"></i>Not stated</button>
+      </div>
+      <p class="rr-note">Filled dot: total closure. Ring: one lane or stop-and-go. Triangle: INMET automatic station. Dots sit on the town the bulletin names, not the exact kilometre.</p>
+    </div>
+  </header>
+
+  <section class="rr-sec rr-two" id="risk">
+    <div>
+      <h2>The risk is flat, then it climbs fast</h2>
+      <p>Each bar is the share of days, at one station, on which a state road within 80 km closed because of rain. Below 50 mm in three days the chance stays near zero. From there it rises with every band, and at 150 mm or more about one station-day in <b data-draw="k-oneIn" data-source="one_in" data-field="one_in" data-row="0">—</b> ends with a road closed.</p>
+      <p>The 72-hour total matters more than the wettest single day because closures here are mostly slow failures: soaked embankments that give way, culverts that overflow, rivers that rise for days. A short downpour on dry ground rarely does it.</p>
+    </div>
+    <div class="rr-card" id="risk-card" data-embeddable>
+      <h3>Chance of a road closure near the station, by rain in the previous 72 h</h3>
+      <svg class="rr-chart" data-draw="bins" data-source="risk_bins" role="img" aria-label="Bar chart: probability of a closure rises from about 0.04 percent below 10 mm to about 8 percent at 150 mm or more"></svg>
+      <p class="rr-note">Bar label: probability per station-day. Below each bar: how many station-days fell in that band.</p>
+    </div>
+  </section>
+
+  <section class="rr-sec rr-two" id="strip">
+    <div>
+      <h2>Closure days sit far to the right of normal</h2>
+      <p>Every dot is one closure with a station close enough to measure it. The grey lines mark an ordinary day and the wettest 10% of days across all stations. Most closures land past that line, which is why a simple rain threshold already works as an early warning.</p>
+      <p>The few dots on the left are worth reading in the table below: river floods that arrive days after the rain fell upstream, and slopes that had been moving for weeks before a bulletin reported them.</p>
+    </div>
+    <div class="rr-card" id="strip-card" data-embeddable>
+      <h3>Rain in the 72 h before each closure (log scale)</h3>
+      <svg class="rr-chart" data-draw="strip" data-source="events baseline" role="img" aria-label="Dot plot of 72-hour rain before each closure, compared with a typical day and the 90th percentile day"></svg>
+    </div>
+  </section>
+
+  <section class="rr-sec rr-two" id="alert">
+    <div>
+      <h2>Pick an alert level and see the trade-off</h2>
+      <p>A road agency could send crews, or warn drivers, whenever a station passes a 72-hour total. Lower the bar and you catch more closures but raise the alarm more often. Move the slider to see both sides.</p>
+      <div class="rr-slider">
+        <label for="rr-th" class="rr-big">Alert when 72 h rain reaches</label>
+        <input type="range" id="rr-th" min="0" max="200" step="5" value="50" aria-describedby="rr-th-out">
+        <output id="rr-th-out" data-draw="th-val">—</output>
+      </div>
+    </div>
+    <div class="rr-card" id="alert-card" data-embeddable>
+      <div data-draw="alert" data-source="alert"></div>
+      <p class="rr-note">Counted over all station-days from January 2023 to November 2026. A flagged day is one station over the threshold.</p>
+    </div>
+  </section>
+
+  <section class="rr-sec rr-two" id="models">
+    <div>
+      <h2>The simplest model won</h2>
+      <p>I tested each model by leaving one year out, training on the rest and scoring the year it never saw. With only <b data-draw="k-pos" data-source="baseline" data-field="closure_days" data-row="0">—</b> closure days among <b data-draw="k-sd" data-source="baseline" data-field="station_days" data-row="0">—</b> station-days, gradient boosting learned the noise of the training years and scored worse on the new one. A logistic regression on the 72-hour total alone held up best.</p>
+      <p>Adding the 24-hour peak, the 7-day total or the season did not help. With this little positive data, fewer parameters is the honest choice, and it gives a curve anyone can read.</p>
+    </div>
+    <div class="rr-card" id="models-card" data-embeddable>
+      <h3>Area under the ROC curve, leave-one-year-out (0.5 = coin flip)</h3>
+      <svg class="rr-chart" data-draw="models" data-source="models" role="img" aria-label="Grouped bars comparing logistic regression and gradient boosting across four feature sets"></svg>
+      <div class="rr-legend" aria-hidden="true"><span class="rr-chip" style="cursor:default"><i style="background:#2f7fd1"></i>Logistic regression</span><span class="rr-chip" style="cursor:default"><i style="background:#9aa3ad"></i>Gradient boosting</span></div>
+    </div>
+  </section>
+
+  <section class="rr-sec rr-two" id="what">
+    <div class="rr-card" id="cause-card" data-embeddable>
+      <h3>What gave way</h3>
+      <svg class="rr-chart" data-draw="causes" data-source="by_cause" role="img" aria-label="Horizontal bars counting closures by main cause"></svg>
+      <p class="rr-note">Main cause as written in the bulletin. One closure counts once.</p>
+    </div>
+    <div class="rr-card" id="month-card" data-embeddable>
+      <h3>When it happens: closures by month</h3>
+      <svg class="rr-chart" data-draw="months" data-source="by_month" role="img" aria-label="Bars counting closures by calendar month, concentrated from October to December"></svg>
+      <p class="rr-note">Spring storms, October to December, account for <b data-draw="k-spring" data-source="spring" data-field="pct" data-row="0">—</b> of all closures in the data.</p>
+    </div>
+  </section>
+
+  <section class="rr-sec" id="table">
+    <h2>Every closure in the data</h2>
+    <p>Each row links to the bulletin it came from, so any number here can be checked against the original text.</p>
+    <div class="rr-tools">
+      <input type="search" id="rr-q" placeholder="Search a road, town or cause" aria-label="Search closures">
+      <select class="dash-select" id="rr-year" aria-label="Year">
+        <option value="">All years</option><option>2019</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option>
+      </select>
+    </div>
+    <div class="rr-tablewrap">
+      <table data-source="events" data-row-key="road,start" aria-label="Rain closures of Paraná state roads">
+        <thead><tr><th data-field="start">Date</th><th data-field="road">Road</th><th data-field="place">Place</th><th data-field="status">Closure</th><th data-field="cause">Main cause</th><th data-field="r72">72 h rain (mm)</th><th data-field="station">Station</th><th data-field="headline">Bulletin</th></tr></thead>
+        <tbody data-draw="evtable"></tbody>
+      </table>
+    </div>
+    <p class="rr-note" data-draw="tcount">—</p>
+  </section>
+
+  <section class="rr-sec" id="method">
+    <h2>How it was built, and what it can't tell you</h2>
+    <details>
+      <summary>Method, step by step</summary>
+      <ol>
+        <li><b>Collect.</b> A Python crawler listed every article in the Infrastructure section of Agência Estadual de Notícias and kept the ones whose titles talk about blocked, flooded or released roads.</li>
+        <li><b>Extract.</b> Each sentence naming a road (PR-, PRC- or BR-) next to a closure word became a mention, tagged as total or partial and with its cause (flooding, embankment, landslide, culvert, erosion). Articles announcing planned works, rock blasting or postponed closures were dropped.</li>
+        <li><b>Group.</b> Mentions of the same road less than 30 days apart are one closure. Each closure is placed on the town its bulletin names.</li>
+        <li><b>Join.</b> Hourly rain from the 26 INMET automatic stations in Paraná became daily totals (a day needs 20 valid hours). Each closure takes the nearest station within 80 km that had data that day. Rain windows use the larger of the window ending on the bulletin day and the one ending the day before, because bulletins usually come out the morning after.</li>
+        <li><b>Model.</b> Every station-day is a row, positive when a closure was attached to it. Logistic regression and gradient boosting were compared leaving one year out.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Limits worth knowing</summary>
+      <ul>
+        <li>Bulletins report the closures that DER-PR chose to publicise. Small or short closures are under-counted, so the probabilities are a floor, not an exact rate.</li>
+        <li>The station network is sparse. A storm can hit a road and miss the nearest station 50 km away, which pushes some closures to the low-rain side.</li>
+        <li>River floods respond to rain over the whole basin, days earlier. A station-level 72-hour total does not capture that.</li>
+        <li>December 2026 closures are mapped and listed but not in the model: INMET's 2026 file ends on 30 November, and its live API now requires a personal token.</li>
+        <li>This is a historical analysis, not a road status service.</li>
+      </ul>
+    </details>
+    <p class="rr-live">Planning a trip? For current conditions use DER-PR's official channels: <a href="https://www.der.pr.gov.br">der.pr.gov.br</a> and its condições das rodovias bulletins.</p>
+  </section>
+
+  <footer class="rr-author" id="author">
+    <img src="/_blob/3ccb43c963adf1a2e67dc7fdbeb735dd" alt="Kenny Yusimy Garcia Angarita">
+    <div style="flex:1 1 240px">
+      <div class="who">Kenny Yusimy Garcia Angarita</div>
+      <div class="role">Data Analyst · Chemical engineer, MSc candidate at UEM. Data: DER-PR bulletins via AEN, INMET automatic stations. Built with Python (pandas, scikit-learn) and d3.</div>
+    </div>
+    <a class="rr-btn li" href="https://www.linkedin.com/in/kennyyusimygarciaangarita/">Connect on LinkedIn</a>
+  </footer>
+</div>
+
+<script>
+{
+const COL = {'Flooding':'#2f7fd1','Embankment failure':'#e4572e','Landslide':'#8c5a2b','Bridge or culvert':'#6a4c93','Erosion / crater':'#f0a202','Fallen trees':'#3a9d5d','Not stated':'#9aa3ad'};
+window.RR = {COL, picked: new Set()};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+window.RR.MONTHS = MONTHS;
+
+dash.calc('kpis', {
+  title: 'Headline counts',
+  description: 'Number of rain closures, and the median 72-hour rain at the nearest station for those inside the model window.',
+  inputs: ['events'],
+  fn: (events) => {
+    const m = events.filter(e => e.in_model === 1 && e.r72 != null).map(e => +e.r72).sort((a, b) => a - b);
+    const med = m.length ? (m.length % 2 ? m[(m.length - 1) / 2] : (m[m.length / 2 - 1] + m[m.length / 2]) / 2) : null;
+    return [{events: events.length, in_model: m.length, median_r72: med == null ? null : Math.round(med * 10) / 10}];
+  }
+});
+dash.calc('by_cause', {
+  title: 'Closures by main cause', description: 'Count of closures per main cause as written in the bulletin.',
+  inputs: ['events'],
+  fn: (events) => { const c = {}; events.forEach(e => { c[e.cause] = (c[e.cause] || 0) + 1; });
+    return Object.entries(c).map(([cause, n]) => ({cause, n})).sort((a, b) => b.n - a.n); }
+});
+dash.calc('by_month', {
+  title: 'Closures by month', description: 'Count of closures per calendar month of the first bulletin.',
+  inputs: ['events'],
+  fn: (events) => { const c = Array(12).fill(0); events.forEach(e => { c[+String(e.start).slice(5, 7) - 1]++; });
+    return c.map((n, i) => ({month: i + 1, n})); }
+});
+dash.calc('one_in', {
+  title: 'One closure day in N (≥150 mm)', description: 'Inverse of the closure probability for station-days with 150 mm or more of rain in 72 hours, rounded.',
+  inputs: ['risk_bins'],
+  fn: (risk_bins) => { const b = risk_bins.find(r => r.band === '≥150'); return [{one_in: b && b.p_pct ? Math.round(100 / b.p_pct) : null}]; }
+});
+dash.calc('spring', {
+  title: 'Share of closures in Oct–Dec', description: 'Closures whose first bulletin falls in October, November or December, as a share of all closures.',
+  inputs: ['events'],
+  fn: (events) => { const s = events.filter(e => +String(e.start).slice(5, 7) >= 10).length;
+    return [{pct: events.length ? Math.round(1000 * s / events.length) / 10 : null}]; }
+});
+}
+</script>
+
+<script>
+{
+const fmtPct = (v) => v == null ? '—' : (v < 1 ? d3.format('.2f')(v) : d3.format('.1f')(v)) + '%';
+const one = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data.length ? d.data : null; };
+const txt = (el, v) => { el.textContent = v; el.classList.remove('dash-skeleton'); };
+
+dash.draw('k-events', el => { const r = one('kpis'); txt(el, r ? r[0].events : '—'); });
+dash.draw('k-med', el => { const r = one('kpis'); txt(el, r && r[0].median_r72 != null ? d3.format('.0f')(r[0].median_r72) + ' mm' : '—'); });
+dash.draw('k-typ', el => { const r = one('baseline'); txt(el, r ? d3.format('.1f')(r[0].median_r72_all) + ' mm' : '—'); });
+dash.draw('k-pos', el => { const r = one('baseline'); txt(el, r ? r[0].closure_days : '—'); });
+dash.draw('k-sd', el => { const r = one('baseline'); txt(el, r ? d3.format(',')(r[0].station_days) : '—'); });
+dash.draw('k-p150', el => { const r = one('risk_bins'); const b = r && r.find(x => x.band === '≥150'); txt(el, b ? fmtPct(b.p_pct) : '—'); });
+dash.draw('k-oneIn', el => { const r = one('one_in'); txt(el, r && r[0].one_in ? r[0].one_in : '—'); });
+dash.draw('k-caught', el => { const r = one('alert'); const a = r && r.find(x => x.mm === 50); txt(el, a ? d3.format('.0f')(a.caught_pct) + '%' : '—'); });
+dash.draw('k-auc', el => { const r = one('models'); const m = r && r.find(x => x.features === 'r72 only' && x.model === 'Logistic regression'); txt(el, m ? d3.format('.2f')(m.auc) : '—'); });
+dash.draw('k-spring', el => { const r = one('spring'); txt(el, r && r[0].pct != null ? d3.format('.0f')(r[0].pct) + '%' : '—'); });
+
+function tipper(el) {
+  let t = el.parentNode.querySelector(':scope > .rr-tip');
+  return t;
+}
+
+/* ---------- map ---------- */
+dash.draw('map', el => {
+  const ev = dash.data('events'), st = dash.data('stations'), ol = dash.data('outline');
+  const svg = d3.select(el);
+  if (ev.status !== 'ok' || ol.status !== 'ok' || !ol.data || !ol.data.geometry) { svg.selectAll('*').remove(); return; }
+  const W = el.clientWidth || 600, H = Math.max(300, Math.round(W * 0.68));
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], ol.data);
+  const path = d3.geoPath(proj);
+  svg.selectAll('*').remove();
+  svg.append('path').datum(ol.data).attr('d', path).style('fill', 'var(--color-panel)').style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1.2);
+  const sts = st.status === 'ok' ? st.data.filter(s => s.days > 0) : [];
+  svg.append('g').selectAll('path').data(sts).join('path')
+    .attr('d', d3.symbol(d3.symbolTriangle, 34)).attr('transform', d => `translate(${proj([d.lon, d.lat])})`)
+    .style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.2).attr('class', 'st');
+  const picked = window.RR.picked;
+  const rows = ev.data.filter(e => e.lat != null);
+  const tip = d3.select(el.parentNode).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
+  const r = Math.max(4.5, Math.min(7, W / 95));
+  const g = svg.append('g');
+  g.selectAll('circle').data(rows).join('circle')
+    .attr('cx', d => proj([d.lon, d.lat])[0]).attr('cy', d => proj([d.lon, d.lat])[1]).attr('r', r)
+    .style('fill', d => d.status === 'Total' ? window.RR.COL[d.cause] : 'var(--color-bg)')
+    .style('stroke', d => window.RR.COL[d.cause]).style('stroke-width', d => d.status === 'Total' ? 1 : 2.2)
+    .style('fill-opacity', .88)
+    .style('opacity', d => !picked.size || picked.has(d.cause) ? 1 : .12)
+    .style('cursor', 'pointer')
+    .on('pointerenter pointermove', (e, d) => {
+      const box = el.parentNode.getBoundingClientRect(); const x = e.clientX - box.left, y = e.clientY - box.top;
+      tip.style('opacity', 1).html('');
+      tip.append('b').text(`${d.road} · ${d.place || ''}`); tip.append('br');
+      tip.append('span').text(`${d3.utcFormat('%d %b %Y')(new Date(d.start))} · ${d.status} closure · ${d.cause}`); tip.append('br');
+      tip.append('span').text(d.r72 != null ? `${d3.format('.0f')(d.r72)} mm in 72 h at ${d.station} (${d3.format('.0f')(d.dist_km)} km)` : 'No station data for this day');
+      const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, x + 12), box.width - tw) + 'px').style('top', (y + 14) + 'px');
+    })
+    .on('pointerleave', () => tip.style('opacity', 0));
+  el.classList.remove('dash-skeleton');
+});
+
+/* ---------- risk bins ---------- */
+dash.draw('bins', el => {
+  const d = dash.data('risk_bins'); const svg = d3.select(el);
+  if (d.status !== 'ok') { svg.selectAll('*').remove(); return; }
+  const rows = d.data; const W = el.clientWidth || 520, H = 300, m = {t: 26, r: 8, b: 52, l: 8};
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H); svg.selectAll('*').remove();
+  const x = d3.scaleBand(rows.map(r => r.band), [m.l, W - m.r]).padding(.22);
+  const y = d3.scaleLinear([0, d3.max(rows, r => r.p_pct) * 1.08], [H - m.b, m.t]);
+  const g = svg.append('g');
+  g.selectAll('rect').data(rows).join('rect').attr('x', r => x(r.band)).attr('width', x.bandwidth())
+    .attr('y', r => y(r.p_pct)).attr('height', r => Math.max(1.5, y(0) - y(r.p_pct))).attr('rx', 3)
+    .style('fill', r => r.band === '≥150' ? 'var(--hot)' : (r.p_pct >= 1 ? '#f08a6b' : 'var(--rain)'));
+  g.selectAll('text.v').data(rows).join('text').attr('class', 'v').attr('x', r => x(r.band) + x.bandwidth() / 2).attr('y', r => y(r.p_pct) - 6)
+    .attr('text-anchor', 'middle').style('font-size', W < 420 ? '10.5px' : '12px').style('font-weight', 600).style('fill', 'var(--color-fg)')
+    .text(r => (r.p_pct < 1 ? d3.format('.2f')(r.p_pct) : d3.format('.1f')(r.p_pct)) + '%');
+  g.selectAll('text.b').data(rows).join('text').attr('class', 'b').attr('x', r => x(r.band) + x.bandwidth() / 2).attr('y', H - m.b + 17)
+    .attr('text-anchor', 'middle').style('font-size', W < 420 ? '10.5px' : '12px').style('fill', 'var(--color-fg)').text(r => r.band);
+  g.selectAll('text.n').data(rows).join('text').attr('class', 'n').attr('x', r => x(r.band) + x.bandwidth() / 2).attr('y', H - m.b + 33)
+    .attr('text-anchor', 'middle').style('font-size', '10.5px').style('fill', 'var(--cds-text-secondary)').text(r => d3.format(',')(r.days) + ' d');
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text('mm of rain in 72 h');
+});
+
+/* ---------- strip ---------- */
+dash.draw('strip', el => {
+  const ev = dash.data('events'), b = dash.data('baseline'); const svg = d3.select(el);
+  if (ev.status !== 'ok' || b.status !== 'ok') { svg.selectAll('*').remove(); return; }
+  const rows = ev.data.filter(e => e.in_model === 1 && e.r72 != null); const base = b.data[0];
+  const W = el.clientWidth || 520, H = 230, m = {t: 30, r: 16, b: 34, l: 16};
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H); svg.selectAll('*').remove();
+  const x = d3.scaleLog([1, 400], [m.l, W - m.r]).clamp(true);
+  svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues([1, 3, 10, 30, 100, 300]).tickFormat(d => d + ' mm'));
+  const refs = [[base.median_r72_all, 'ordinary day'], [base.p90_r72_all, 'wettest 10% of days']];
+  refs.forEach(([v, lab], i) => {
+    svg.append('line').attr('x1', x(Math.max(1, v))).attr('x2', x(Math.max(1, v))).attr('y1', m.t - 6).attr('y2', H - m.b)
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(Math.max(1, v)) + (i ? 5 : -5)).attr('y', m.t - 12).attr('text-anchor', i ? 'start' : 'end')
+      .style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(`${lab}: ${d3.format('.0f')(v)} mm`);
+  });
+  // simple beeswarm by stacking
+  const r = 5.5, mid = (m.t + H - m.b) / 2, placed = [];
+  const pts = rows.map(e => ({e, x: x(Math.max(1, e.r72))})).sort((a, b) => a.x - b.x);
+  pts.forEach(p => { let k = 0, y; for (;;) { y = mid + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (2 * r + 1); if (!placed.some(q => Math.abs(q.x - p.x) < 2 * r && Math.abs(q.y - y) < 2 * r)) break; k++; } p.y = y; placed.push(p); });
+  const tip = d3.select(el.parentNode).selectAll('.rr-tip').data([0]).join('div').attr('class', 'rr-tip').style('opacity', 0);
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', p => p.x).attr('cy', p => p.y).attr('r', r)
+    .style('fill', p => window.RR.COL[p.e.cause]).style('fill-opacity', .85).style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+    .on('pointerenter pointermove', (ev2, p) => {
+      const box = el.parentNode.getBoundingClientRect(); const x0 = ev2.clientX - box.left, y0 = ev2.clientY - box.top;
+      tip.style('opacity', 1).html(''); tip.append('b').text(`${p.e.road} · ${p.e.place}`); tip.append('br');
+      tip.append('span').text(`${d3.format('.0f')(p.e.r72)} mm in 72 h · ${p.e.cause}`);
+      const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, x0 + 12), box.width - tw) + 'px').style('top', (y0 + 14) + 'px');
+    }).on('pointerleave', () => tip.style('opacity', 0));
+});
+
+/* ---------- alert slider ---------- */
+const thValue = () => { const i = document.getElementById('rr-th'); return i ? +i.value : 50; };
+dash.draw('th-val', el => { el.textContent = thValue() + ' mm'; });
+dash.draw('alert', el => {
+  const d = dash.data('alert');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load the alert table.' : '—'; return; }
+  const t = thValue(); const a = d.data.find(r => r.mm === t) || d.data[0];
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const meter = (label, field, val, sub, color) => {
+    const w = document.createElement('div'); w.className = 'rr-meter';
+    const top = document.createElement('div'); top.className = 'top';
+    const l = document.createElement('span'); l.textContent = label;
+    const v = document.createElement('b'); v.className = 'rr-num'; v.textContent = d3.format('.1f')(val) + '%';
+    v.dataset.source = 'alert'; v.dataset.field = field; v.dataset.where = 'mm=' + a.mm;
+    top.append(l, v);
+    const bar = document.createElement('div'); bar.className = 'bar'; const i = document.createElement('i');
+    i.style.width = Math.min(100, val) + '%'; i.style.background = color; bar.append(i);
+    const s = document.createElement('div'); s.className = 'rr-note'; s.textContent = sub;
+    w.append(top, bar, s); return w;
+  };
+  el.append(meter('Closures caught', 'caught_pct', a.caught_pct, `${a.caught} of the closure days had at least ${a.mm} mm in 72 h`, 'var(--rain)'));
+  el.append(meter('Days on alert', 'days_pct', a.days_pct, `${d3.format(',')(a.days_flagged)} station-days would raise the alarm`, 'var(--amber)'));
+  const p = document.createElement('p'); p.className = 'rr-big'; p.style.textAlign = 'left';
+  if (a.precision_pct) {
+    p.append('About ');
+    const n = document.createElement('b'); n.className = 'rr-num'; n.textContent = '1 in ' + Math.max(1, Math.round(100 / a.precision_pct));
+    p.append(n, ' alerts would be followed by a real closure nearby. Every closure missed is a road found broken without warning.');
+  } else p.textContent = 'No station-day reached this level in the window.';
+  el.append(p);
+});
+const th = document.getElementById('rr-th');
+if (th) th.addEventListener('input', () => { dash.draw('th-val'); dash.draw('alert'); });
+
+/* ---------- models ---------- */
+dash.draw('models', el => {
+  const d = dash.data('models'); const svg = d3.select(el);
+  if (d.status !== 'ok') { svg.selectAll('*').remove(); return; }
+  const lab = {'r24 only': 'Wettest 24 h', 'r72 only': '72 h total', 'r24+r72+r7d': '24 h + 72 h + 7 days', 'rain + season': 'All rain + season'};
+  const feats = ['r72 only', 'r24 only', 'r24+r72+r7d', 'rain + season'];
+  const kinds = ['Logistic regression', 'Gradient boosting'];
+  const W = el.clientWidth || 520, rowH = 50, m = {t: 8, r: 46, b: 26, l: Math.min(150, W * .36)}, H = m.t + m.b + feats.length * rowH;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H); svg.selectAll('*').remove();
+  const x = d3.scaleLinear([0.5, 0.9], [m.l, W - m.r]);
+  const y = d3.scaleBand(feats, [m.t, H - m.b]).padding(.18); const y2 = d3.scaleBand(kinds, [0, y.bandwidth()]).padding(.08);
+  svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('.1f')));
+  svg.append('g').selectAll('text').data(feats).join('text').attr('x', m.l - 8).attr('y', f => y(f) + y.bandwidth() / 2).attr('dy', '.35em')
+    .attr('text-anchor', 'end').style('font-size', '12px').style('fill', 'var(--color-fg)').text(f => lab[f]);
+  const rows = d.data.filter(r => feats.includes(r.features));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0.5)).attr('y', r => y(r.features) + y2(r.model))
+    .attr('height', y2.bandwidth()).attr('width', r => Math.max(1, x(Math.max(0.5, r.auc)) - x(0.5))).attr('rx', 2)
+    .style('fill', r => r.model === 'Logistic regression' ? (r.features === 'r72 only' ? 'var(--hot)' : 'var(--rain)') : '#9aa3ad');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(Math.max(0.5, r.auc)) + 4).attr('y', r => y(r.features) + y2(r.model) + y2.bandwidth() / 2)
+    .attr('dy', '.35em').style('font-size', '11px').style('fill', 'var(--color-fg)').text(r => d3.format('.2f')(r.auc));
+});
+
+/* ---------- causes & months ---------- */
+dash.draw('causes', el => {
+  const d = dash.data('by_cause'); const svg = d3.select(el);
+  if (d.status !== 'ok' || !d.data) { svg.selectAll('*').remove(); return; }
+  const rows = d.data; const W = el.clientWidth || 420, rowH = 30, m = {t: 4, r: 34, b: 4, l: Math.min(150, W * .42)}, H = m.t + m.b + rows.length * rowH;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H); svg.selectAll('*').remove();
+  const x = d3.scaleLinear([0, d3.max(rows, r => r.n)], [m.l, W - m.r]); const y = d3.scaleBand(rows.map(r => r.cause), [m.t, H - m.b]).padding(.25);
+  svg.selectAll('rect').data(rows).join('rect').attr('x', m.l).attr('y', r => y(r.cause)).attr('height', y.bandwidth()).attr('width', r => x(r.n) - m.l).attr('rx', 3)
+    .style('fill', r => window.RR.COL[r.cause] || '#9aa3ad');
+  svg.selectAll('text.l').data(rows).join('text').attr('class', 'l').attr('x', m.l - 8).attr('y', r => y(r.cause) + y.bandwidth() / 2).attr('dy', '.35em').attr('text-anchor', 'end')
+    .style('font-size', '12px').style('fill', 'var(--color-fg)').text(r => r.cause);
+  svg.selectAll('text.v').data(rows).join('text').attr('class', 'v').attr('x', r => x(r.n) + 5).attr('y', r => y(r.cause) + y.bandwidth() / 2).attr('dy', '.35em')
+    .style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(r => r.n);
+});
+dash.draw('months', el => {
+  const d = dash.data('by_month'); const svg = d3.select(el);
+  if (d.status !== 'ok' || !d.data) { svg.selectAll('*').remove(); return; }
+  const rows = d.data; const W = el.clientWidth || 420, H = 230, m = {t: 20, r: 4, b: 24, l: 4};
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H); svg.selectAll('*').remove();
+  const x = d3.scaleBand(rows.map(r => r.month), [m.l, W - m.r]).padding(.18); const y = d3.scaleLinear([0, d3.max(rows, r => r.n) || 1], [H - m.b, m.t]);
+  svg.selectAll('rect').data(rows).join('rect').attr('x', r => x(r.month)).attr('width', x.bandwidth()).attr('y', r => y(r.n)).attr('height', r => y(0) - y(r.n)).attr('rx', 2)
+    .style('fill', r => r.month >= 10 ? 'var(--hot)' : 'var(--rain)');
+  svg.selectAll('text.v').data(rows.filter(r => r.n)).join('text').attr('class', 'v').attr('x', r => x(r.month) + x.bandwidth() / 2).attr('y', r => y(r.n) - 5)
+    .attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(r => r.n);
+  svg.selectAll('text.m').data(rows).join('text').attr('class', 'm').attr('x', r => x(r.month) + x.bandwidth() / 2).attr('y', H - 6)
+    .attr('text-anchor', 'middle').style('font-size', W < 420 ? '9.5px' : '11px').style('fill', 'var(--cds-text-secondary)').text(r => window.RR.MONTHS[r.month - 1]);
+});
+
+/* ---------- table ---------- */
+const enc = (s) => String(s).replace(/%/g, '%25').replace(/,/g, '%2C').replace(/&/g, '%26').replace(/=/g, '%3D');
+dash.draw('evtable', el => {
+  const d = dash.data('events');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const qEl = document.getElementById('rr-q'), yEl = document.getElementById('rr-year');
+  const q = (qEl ? qEl.value : '').trim().toLowerCase(), yr = yEl ? yEl.value : '';
+  const rows = d.data.filter(e => (!yr || String(e.start).startsWith(yr)) &&
+    (!q || [e.road, e.place, e.cause, e.station, e.headline].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => String(b.start).localeCompare(String(a.start)));
+  el.replaceChildren(...rows.map(e => {
+    const tr = document.createElement('tr'); tr.dataset.key = enc(e.road) + ',' + enc(e.start);
+    const td = (v, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (v instanceof Node) c.append(v); else c.textContent = v ?? ''; return c; };
+    const st = document.createElement('span'); st.className = 'rr-pill' + (e.status === 'Total' ? ' t' : ''); st.textContent = e.status;
+    const cs = document.createElement('span'); const dot = document.createElement('i'); dot.className = 'dot'; dot.style.background = window.RR.COL[e.cause] || '#9aa3ad'; cs.append(dot, e.cause);
+    let link = e.headline || '';
+    if (e.source_url && /^https:\/\//.test(e.source_url)) { const a = document.createElement('a'); a.href = e.source_url; a.textContent = e.headline || 'Bulletin'; link = a; }
+    tr.append(td(d3.utcFormat('%d %b %Y')(new Date(e.start)), 'nw'), td(e.road, 'nw'), td(e.place), td(st), td(cs),
+      td(e.r72 != null ? d3.format('.0f')(e.r72) : '–', 'n'), td(e.station ? String(e.station).replace(/\b\w/g, c => c.toUpperCase()).replace(/\B\w+/g, w => w.toLowerCase()) : '–'), td(link));
+    return tr;
+  }));
+});
+dash.draw('tcount', el => { const d = dash.data('events'); if (d.status !== 'ok') { el.textContent = '—'; return; } const n = el.closest('section').querySelectorAll('tbody tr').length; el.textContent = `Showing ${n} of ${d.data.length}. The rain column is the nearest station's 72-hour total, filled only for closures inside the model window.`; });
+const q = document.getElementById('rr-q'), yrSel = document.getElementById('rr-year');
+if (q) q.addEventListener('input', () => dash.draw('evtable'));
+if (yrSel) yrSel.addEventListener('change', () => dash.draw('evtable'));
+
+/* ---------- legend filter ---------- */
+document.querySelectorAll('.rr-chip[data-cause]').forEach(b => b.addEventListener('click', () => {
+  const c = b.getAttribute('data-cause'); const p = window.RR.picked;
+  if (p.has(c)) p.delete(c); else p.add(c);
+  b.setAttribute('aria-pressed', p.has(c) ? 'true' : 'false');
+  dash.draw('map');
+}));
+}
+</script>
